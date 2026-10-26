@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSphere | Authentication</title>
+
+    <link rel="stylesheet" href="css/variables.css?v=2.1">
+    <link rel="stylesheet" href="css/login.css?v=2.1">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="page-background"></div>
+
+    <!-- AUTH PAGE -->
+    <main class="auth-page">
+
+        <!-- BRAND -->
+        <a href="index.html" class="brand">
+            <div class="brand-logo">&lt;/&gt;</div>
+            <div>
+                <div class="brand-name">CodeSphere</div>
+                <div class="brand-subtitle">Coding Performance Platform</div>
+            </div>
+        </a>
+
+        <!-- AUTH CARD -->
+        <div class="auth-card">
+
+            <!-- =================================
+                 LOGIN SECTION
+                 ================================= -->
+            <section id="loginSection" class="auth-section">
+
+                <!-- HEADER -->
+                <div class="auth-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to access your unified developer dashboard.</p>
+                </div>
+
+                <!-- FORM -->
+                <form id="loginForm">
+
+                    <!-- USERNAME -->
+                    <div class="form-group">
+                        <label for="loginUsername">Username or Email</label>
+                        <div class="input-container">
+                            <span class="input-symbol">@</span>
+                            <input
+                                type="text"
+                                id="loginUsername"
+                                placeholder="Enter username or email"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="loginPassword">Password</label>
+                        </div>
+                        <div class="input-container">
+                            <span class="input-symbol">•</span>
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="loginPasswordToggle"
+                            >
+                                Show
+                            </button>
+                        </div>
+                        <div class="field-error"></div>
+                    </div>
+
+                    <!-- ERROR -->
+                    <div id="loginError" class="form-error"></div>
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="primary-button">
+                        Sign In
+                    </button>
+
+                </form>
+
+                <!-- SWITCH -->
+                <div class="switch-auth">
+                    <span>Don't have an account?</span>
+                    <button type="button" class="link-button" id="showSignup">
+                        Create an account
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 SIGNUP SECTION
+                 ================================= -->
+            <section id="signupSection" class="auth-section" style="display: none;">
+
+                <!-- HEADER -->
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Start tracking your coding journey across platforms.</p>
+                </div>
+
+                <!-- FORM -->
+                <form id="signupForm">
+
+                    <!-- USERNAME -->
+                    <div class="form-group">
+                        <label for="signupUsername">Username</label>
+                        <div class="input-container">
+                            <span class="input-symbol">@</span>
+                            <input
+                                type="text"
+                                id="signupUsername"
+                                placeholder="Choose a username"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                        <div class="field-error" id="signupUsernameError"></div>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <div class="input-container">
+                            <span class="input-symbol">✉</span>
+                            <input
+                                type="email"
+                                id="signupEmail"
+                                placeholder="developer@domain.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <div class="field-error" id="signupEmailError"></div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-container">
+                            <span class="input-symbol">•</span>
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="signupPasswordToggle"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASSWORD REQUIREMENTS CHECKLIST -->
+                    <div class="password-requirements">
+                        <div class="requirements-title">Security Checklist</div>
+                        <div class="requirement-item" id="reqLength">
+                            <span class="requirement-icon">✓</span>
+                            <span>At least 8 characters, including uppercase, lowercase, number and special character</span>
+                        </div>
+                        <div class="requirement-item" id="reqLetter">
+                            <span class="requirement-icon">✓</span>
+                            <span>Contains a letter</span>
+                        </div>
+                        <div class="requirement-item" id="reqNumber">
+                            <span class="requirement-icon">✓</span>
+                            <span>Contains a number</span>
+                        </div>
+                        <div class="requirement-item" id="reqSpecial">
+                            <span class="requirement-icon">✓</span>
+                            <span>Contains a special character</span>
+                        </div>
+                    </div>
+
+                    <!-- ERROR & SUCCESS MESSAGES -->
+                    <div id="signupError" class="form-error"></div>
+                    <div id="signupSuccess" class="form-success"></div>
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="primary-button">
+                        Complete Registration
+                    </button>
+
+                </form>
+
+                <!-- SWITCH -->
+                <div class="switch-auth">
+                    <span>Already have an account?</span>
+                    <button type="button" class="link-button" id="showLogin">
+                        Sign in
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

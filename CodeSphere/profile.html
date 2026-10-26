@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSphere | Profile</title>
+
+    <link rel="stylesheet" href="css/variables.css?v=2.1">
+    <link rel="stylesheet" href="css/style.css?v=2.1">
+    <link rel="stylesheet" href="css/profile.css?v=2.1">
+    <link rel="stylesheet" href="css/navigation.css?v=2.1">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ======================================
+         SIDEBAR
+         ====================================== -->
+    <aside class="sidebar" aria-label="CodeSphere navigation">
+        <!-- Rendered by js/sidebar.js -->
+    </aside>
+
+    <!-- ======================================
+         MAIN CONTENT
+         ====================================== -->
+    <main class="main-content profile-page">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button type="button" class="mobile-menu" id="mobileMenuToggle" aria-label="Open Navigation">
+                    ☰
+                </button>
+                <div>
+                    <span class="topbar-small">CODESPHERE / PROFILE</span>
+                    <h2>Developer Identity</h2>
+                </div>
+            </div>
+
+            <div class="topbar-user">
+                <a href="profile.html" class="topbar-profile">
+                    <div class="topbar-avatar" id="topbarAvatar">D</div>
+                    <div>
+                        <strong id="topbarUsername">Developer</strong>
+                        <span>PRO CODER</span>
+                    </div>
+                </a>
+            </div>
+        </header>
+
+        <!-- PROFILE HEADER -->
+        <section class="profile-header">
+            <div class="large-avatar" id="profileAvatar">
+                D
+            </div>
+
+            <div>
+                <div class="sys-tag">
+                    DEVELOPER PROFILE
+                </div>
+                <h2 id="profileUsername">
+                    Developer
+                </h2>
+                <span class="profile-online">
+                    ● ONLINE
+                </span>
+            </div>
+        </section>
+
+        <!-- PROFILE NAVIGATION -->
+        <div class="profile-tabs">
+            <a href="profile.html" class="profile-tab active">
+                Overview
+            </a>
+            <a href="#progress" class="profile-tab">
+                Progress
+            </a>
+            <a href="#contributions" class="profile-tab">
+                Contributions
+            </a>
+        </div>
+
+        <!-- ==================================
+             PROGRESS SECTION
+             ================================== -->
+        <section id="progress" class="progress-section">
+
+            <div class="section-heading" style="margin-bottom: 1.2rem;">
+                <div>
+                    <div class="sys-tag">PERFORMANCE METRICS</div>
+                    <h2>Coding Progress Overview</h2>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="progress-stats">
+                <div class="progress-stat">
+                    <span class="progress-label">QUESTIONS SOLVED</span>
+                    <span id="profile-solved" class="progress-number">0</span>
+                </div>
+
+                <div class="progress-stat">
+                    <span class="progress-label">CURRENT STREAK</span>
+                    <span id="profile-streak" class="progress-number">0</span>
+                </div>
+
+                <div class="progress-stat">
+                    <span class="progress-label">BEST STREAK</span>
+                    <span id="profile-best" class="progress-number">0</span>
+                </div>
+            </div>
+
+            <!-- ==================================
+                 CONTRIBUTION CALENDAR
+                 ================================== -->
+            <div class="progress-card" id="contributions">
+                <div class="progress-card-header">
+                    <div>
+                        <div class="sys-tag">ACTIVITY HEATMAP</div>
+                        <h3>Annual Contribution Calendar</h3>
+                    </div>
+                    <span id="contribution-total" class="contribution-total">
+                        0 contributions
+                    </span>
+                </div>
+
+                <div id="calendar-container" class="calendar-container">
+                    <!-- Injected by js/profile.js -->
+                </div>
+
+                <div class="calendar-legend">
+                    <span>Less</span>
+                    <span class="calendar-cell level-0" style="width: 10px; height: 10px;"></span>
+                    <span class="calendar-cell level-1" style="width: 10px; height: 10px;"></span>
+                    <span class="calendar-cell level-2" style="width: 10px; height: 10px;"></span>
+                    <span class="calendar-cell level-3" style="width: 10px; height: 10px;"></span>
+                    <span class="calendar-cell level-4" style="width: 10px; height: 10px;"></span>
+                    <span>More</span>
+                </div>
+            </div>
+
+            <!-- ==================================
+                 RECENT ACTIVITY
+                 ================================== -->
+            <div class="progress-card">
+                <div class="progress-card-header">
+                    <div>
+                        <div class="sys-tag">TIMELINE</div>
+                        <h3>Recent Activity Log</h3>
+                    </div>
+                </div>
+
+                <div id="recent-activity" class="recent-activity">
+                    <!-- Injected by js/profile.js -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/sidebar.js"></script>
+
+<script src="js/auth-guard.js"></script>
+</body>
+</html>
