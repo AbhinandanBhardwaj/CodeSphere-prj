@@ -1,0 +1,689 @@
+/* =====================================================
+   CodeSphere - Shared Navigation & Sidebar Styles
+   Color System:
+     Jet Black: #0A0A0A (surfaces)
+     Cerulean Blue: #007BA7 (active states, focus, structure)
+     Neon Rose: #FF2D95 (badges, alerts, pulses)
+   File: css/navigation.css
+   ===================================================== */
+
+/* =====================================================
+   1. SIDEBAR CONTAINER (In-flow Sticky Desktop Dock)
+   ===================================================== */
+.sidebar {
+    width: var(--sidebar-width, 256px);
+    flex: 0 0 var(--sidebar-width, 256px);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    left: 0;
+    background: #0A0A0A !important;
+    border-right: 1px solid var(--color-border, #292D36) !important;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    box-sizing: border-box;
+    overflow: hidden !important;
+    transition: width var(--transition-smooth, 0.3s cubic-bezier(0.16, 1, 0.3, 1)),
+                flex-basis var(--transition-smooth, 0.3s cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cs-sidebar-inner {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #0A0A0A;
+}
+
+/* =====================================================
+   2. BRAND HEADER
+   ===================================================== */
+.cs-brand-wrapper {
+    min-height: 72px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border, #292D36);
+    flex-shrink: 0;
+    background: #0A0A0A;
+    gap: 8px;
+}
+
+.cs-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text, #F5F7FA);
+    text-decoration: none;
+    min-width: 0;
+    flex: 1;
+    cursor: pointer;
+}
+
+.cs-brand-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #111318 0%, #181B22 100%);
+    border: 1px solid var(--color-border-bright, #3D4452);
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.cs-brand-glyph {
+    color: var(--color-primary, #007BA7);
+    font-family: var(--font-mono, monospace);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.cs-brand:hover .cs-brand-glyph {
+    color: var(--color-primary-hover, #0093C7);
+    text-shadow: 0 0 10px rgba(0, 123, 167, 0.6);
+}
+
+.cs-brand-pulse {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent, #FF2D95);
+    box-shadow: 0 0 8px rgba(255, 45, 149, 0.8);
+    animation: csRosePulse 2.4s infinite ease-in-out;
+}
+
+@keyframes csRosePulse {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.cs-brand-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-brand-copy strong {
+    color: var(--color-text, #F5F7FA);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+}
+
+.cs-brand-copy small {
+    margin-top: 2px;
+    color: var(--color-text-dim, #657084);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    font-family: var(--font-mono, monospace);
+}
+
+.cs-collapse-toggle {
+    background: transparent;
+    border: 1px solid var(--color-border, #292D36);
+    color: var(--color-text-dim, #657084);
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast, 0.15s ease);
+    flex-shrink: 0;
+}
+
+.cs-collapse-toggle:hover {
+    background: var(--color-surface-elevated, #181B22);
+    border-color: var(--color-border-bright, #3D4452);
+    color: var(--color-text, #F5F7FA);
+}
+
+.cs-toggle-icon {
+    transition: transform var(--transition-normal, 0.25s ease);
+}
+
+/* =====================================================
+   3. NAVIGATION LIST
+   ===================================================== */
+.cs-sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border, #292D36) transparent;
+}
+
+.cs-sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+.cs-sidebar-nav::-webkit-scrollbar-thumb {
+    background: var(--color-border, #292D36);
+    border-radius: 4px;
+}
+
+.cs-nav-section-title {
+    padding: 0 10px;
+    margin: 14px 0 6px;
+    color: var(--color-text-dim, #657084);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-family: var(--font-mono, monospace);
+    text-transform: uppercase;
+}
+
+.cs-nav-link,
+.cs-nav-group-toggle,
+.cs-nav-sub-link {
+    font-family: var(--font-sans, sans-serif);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.cs-nav-link {
+    width: 100%;
+    min-height: 40px;
+    margin-bottom: 3px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm, 6px);
+    color: var(--color-text-muted, #A7B0BE);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all var(--transition-fast, 0.15s ease);
+}
+
+.cs-nav-link:hover {
+    color: var(--color-text, #F5F7FA);
+    background: var(--color-surface, #111318);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.cs-nav-link.active {
+    color: #FFFFFF;
+    background: rgba(0, 123, 167, 0.14);
+    border-color: rgba(0, 123, 167, 0.35);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--color-primary, #007BA7),
+                0 0 16px rgba(0, 123, 167, 0.12);
+}
+
+.cs-nav-link.active .cs-nav-icon {
+    color: var(--color-primary, #007BA7);
+}
+
+.cs-nav-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-dim, #657084);
+    transition: color var(--transition-fast, 0.15s ease);
+    flex-shrink: 0;
+}
+
+.cs-nav-link:hover .cs-nav-icon {
+    color: var(--color-text, #F5F7FA);
+}
+
+.cs-nav-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cs-nav-badge-pill {
+    padding: 2px 7px;
+    border-radius: 9999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    background: rgba(255, 45, 149, 0.12);
+    border: 1px solid rgba(255, 45, 149, 0.35);
+    color: var(--color-accent, #FF2D95);
+    letter-spacing: 0.04em;
+}
+
+/* =====================================================
+   4. GROUPS & SUBMENUS
+   ==================================================== */
+.cs-nav-group {
+    margin-bottom: 4px;
+}
+
+.cs-nav-group-toggle {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm, 6px);
+    color: var(--color-text-muted, #A7B0BE);
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast, 0.15s ease);
+}
+
+.cs-nav-group-toggle:hover {
+    color: var(--color-text, #F5F7FA);
+    background: var(--color-surface, #111318);
+}
+
+.cs-chevron {
+    margin-left: auto;
+    color: var(--color-text-dim, #657084);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-normal, 0.25s ease);
+}
+
+.cs-nav-group.open .cs-chevron {
+    transform: rotate(180deg);
+    color: var(--color-text-muted, #A7B0BE);
+}
+
+.cs-nav-submenu {
+    display: none;
+    padding: 4px 0 6px 12px;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cs-nav-group.open .cs-nav-submenu {
+    display: flex;
+}
+
+.cs-nav-sub-link {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm, 6px);
+    color: var(--color-text-muted, #A7B0BE);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all var(--transition-fast, 0.15s ease);
+}
+
+.cs-nav-sub-link:hover {
+    color: var(--color-text, #F5F7FA);
+    background: var(--color-surface, #111318);
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+.cs-nav-sub-link.active {
+    color: #FFFFFF;
+    background: rgba(0, 123, 167, 0.16);
+    border-color: rgba(0, 123, 167, 0.4);
+    box-shadow: inset 2px 0 0 var(--color-primary, #007BA7);
+    font-weight: 600;
+}
+
+.cs-sub-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cs-sub-bullet {
+    font-size: 8px;
+    color: var(--color-text-dim, #657084);
+}
+
+.cs-nav-sub-link.active .cs-sub-bullet {
+    color: var(--color-primary, #007BA7);
+}
+
+/* Platform Badges */
+.cs-platform-badge {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    font-family: var(--font-mono, monospace);
+    flex-shrink: 0;
+}
+
+.cs-platform-badge.leetcode {
+    background: rgba(255, 161, 22, 0.12);
+    border: 1px solid rgba(255, 161, 22, 0.35);
+    color: #FFA116;
+}
+
+.cs-platform-badge.codeforces {
+    background: rgba(0, 123, 167, 0.15);
+    border: 1px solid rgba(0, 123, 167, 0.4);
+    color: #007BA7;
+}
+
+.cs-platform-badge.gfg {
+    background: rgba(53, 208, 127, 0.12);
+    border: 1px solid rgba(53, 208, 127, 0.35);
+    color: #35D07F;
+}
+
+.cs-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-left: auto;
+    opacity: 0.6;
+}
+
+.cs-badge-dot.leetcode-dot { background: #FFA116; }
+.cs-badge-dot.codeforces-dot { background: #007BA7; }
+.cs-badge-dot.gfg-dot { background: #35D07F; }
+
+/* =====================================================
+   5. SIDEBAR BOTTOM
+   ===================================================== */
+.cs-sidebar-bottom {
+    flex-shrink: 0;
+    padding: 12px;
+    border-top: 1px solid var(--color-border, #292D36);
+    background: #0A0A0A;
+}
+
+.cs-logout-button {
+    width: 100%;
+    min-height: 38px;
+    margin-top: 2px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm, 6px);
+    background: transparent;
+    color: var(--color-text-muted, #A7B0BE);
+    font-family: var(--font-sans, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast, 0.15s ease);
+}
+
+.cs-logout-button:hover {
+    color: var(--color-error, #FF5A6A);
+    background: rgba(255, 90, 106, 0.08);
+    border-color: rgba(255, 90, 106, 0.2);
+}
+
+.cs-logout-button:hover .cs-nav-icon {
+    color: var(--color-error, #FF5A6A);
+}
+
+.cs-user-mini {
+    margin-top: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--color-surface, #111318);
+    border: 1px solid var(--color-border, #292D36);
+}
+
+.cs-user-avatar {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0, 123, 167, 0.2) 0%, rgba(255, 45, 149, 0.15) 100%);
+    border: 1px solid var(--color-primary, #007BA7);
+    color: var(--color-text, #F5F7FA);
+    font-weight: 700;
+    font-size: 0.78rem;
+    font-family: var(--font-mono, monospace);
+}
+
+.cs-user-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-user-copy strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text, #F5F7FA);
+    font-size: 0.76rem;
+    font-weight: 600;
+    max-width: 140px;
+}
+
+.cs-online-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    color: var(--color-success, #35D07F);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-family: var(--font-mono, monospace);
+}
+
+.cs-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-success, #35D07F);
+    box-shadow: 0 0 6px rgba(53, 208, 127, 0.8);
+    animation: csSuccessPulse 2s infinite ease-in-out;
+}
+
+@keyframes csSuccessPulse {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* =====================================================
+   6. COLLAPSED SIDEBAR STATE (Desktop)
+   ===================================================== */
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width, 76px) !important;
+    flex: 0 0 var(--sidebar-collapsed-width, 76px) !important;
+}
+
+.sidebar.collapsed .cs-brand-copy,
+.sidebar.collapsed .cs-nav-text,
+.sidebar.collapsed .cs-nav-badge-pill,
+.sidebar.collapsed .cs-chevron,
+.sidebar.collapsed .cs-sub-text,
+.sidebar.collapsed .cs-badge-dot,
+.sidebar.collapsed .cs-user-copy,
+.sidebar.collapsed .cs-nav-section-title {
+    display: none !important;
+}
+
+.sidebar.collapsed .cs-brand-wrapper {
+    padding: 12px 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 72px;
+}
+
+.sidebar.collapsed .cs-brand {
+    justify-content: center;
+}
+
+.sidebar.collapsed .cs-collapse-toggle {
+    display: inline-flex !important;
+    position: static !important;
+    width: 32px;
+    height: 24px;
+    background: var(--color-surface-elevated, #181B22);
+    border: 1px solid var(--color-border, #292D36);
+    border-radius: 4px;
+    color: var(--color-primary, #007BA7);
+}
+
+.sidebar.collapsed .cs-collapse-toggle:hover {
+    background: var(--color-surface-hover, #1D212A);
+    border-color: var(--color-primary, #007BA7);
+    color: #FFFFFF;
+}
+
+.sidebar.collapsed .cs-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.sidebar.collapsed .cs-nav-link,
+.sidebar.collapsed .cs-nav-group-toggle,
+.sidebar.collapsed .cs-nav-sub-link,
+.sidebar.collapsed .cs-logout-button {
+    justify-content: center;
+    padding: 0;
+}
+
+.sidebar.collapsed .cs-nav-submenu {
+    padding: 4px 0;
+}
+
+.sidebar.collapsed .cs-user-mini {
+    justify-content: center;
+    padding: 6px 0;
+    border: none;
+    background: transparent;
+}
+
+/* =====================================================
+   7. MOBILE RESPONSIVE DRAWER & BACKDROP
+   ===================================================== */
+.cs-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal, 0.25s ease);
+}
+
+.cs-sidebar-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: fixed !important;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 260px !important;
+        flex: none !important;
+        transform: translateX(-100%);
+        z-index: 1000;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .app-container,
+    .dashboard-app,
+    .leetcode-app,
+    .codeforces-app,
+    .gfg-app {
+        display: block !important;
+    }
+
+    .cs-collapse-toggle {
+        display: none;
+    }
+}
+
+/* =====================================================
+   8. TOAST NOTIFICATION
+   ===================================================== */
+.cs-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 18px;
+    background: var(--color-surface-elevated, #181B22);
+    border: 1px solid var(--color-border-bright, #3D4452);
+    border-radius: var(--radius-md, 10px);
+    color: var(--color-text, #F5F7FA);
+    font-size: 0.84rem;
+    font-family: var(--font-sans, sans-serif);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7),
+                0 0 20px rgba(0, 123, 167, 0.2);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all var(--transition-normal, 0.25s ease);
+}
+
+.cs-toast.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.cs-toast-info {
+    border-left: 3px solid var(--color-primary, #007BA7);
+}
+
+.cs-toast-success {
+    border-left: 3px solid var(--color-success, #35D07F);
+}
+
+.cs-toast-error {
+    border-left: 3px solid var(--color-error, #FF5A6A);
+}

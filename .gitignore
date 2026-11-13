@@ -1,0 +1,7 @@
+Backend/node_modules/
+
+Backend/data/
+Backend/.env
+Backend/data/users.json
+Backend/uploads/avatars/*
+!Backend/uploads/avatars/.gitkeep

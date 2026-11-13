@@ -1,0 +1,363 @@
+/* =====================================================
+   CodeSphere - Profile Page Styles
+   Palette:
+     Jet Black: #0A0A0A
+     Cerulean Blue: #007BA7
+     Neon Rose: #FF2D95
+   File: css/profile.css
+   ===================================================== */
+
+.profile-page {
+    max-width: 1200px;
+}
+
+/* =====================================================
+   1. PROFILE HEADER
+   ===================================================== */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.8rem 2rem;
+    background: linear-gradient(135deg, rgba(0, 123, 167, 0.08) 0%, rgba(255, 45, 149, 0.03) 50%, #111318 100%);
+    border: 1px solid var(--color-border, #292D36);
+    border-radius: var(--radius-lg, 14px);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.profile-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--color-primary, #007BA7) 35%, var(--color-accent, #FF2D95) 70%, transparent 100%);
+}
+
+.large-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(0, 123, 167, 0.25) 0%, rgba(255, 45, 149, 0.18) 100%);
+    border: 2px solid var(--color-primary, #007BA7);
+    color: var(--color-text, #F5F7FA);
+    font-size: 1.8rem;
+    font-weight: 800;
+    font-family: var(--font-mono, monospace);
+    box-shadow: 0 0 20px rgba(0, 123, 167, 0.3);
+    flex-shrink: 0;
+}
+
+.sys-tag {
+    color: var(--color-primary, #007BA7);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-family: var(--font-mono, monospace);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.profile-header h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--color-text, #F5F7FA);
+    margin-bottom: 0.25rem;
+}
+
+.profile-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    color: var(--color-success, #35D07F);
+    letter-spacing: 0.08em;
+}
+
+/* =====================================================
+   2. PROFILE TABS
+   ===================================================== */
+.profile-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--color-border, #292D36);
+    margin-bottom: 1.6rem;
+    padding-bottom: 2px;
+}
+
+.profile-tab {
+    padding: 0.75rem 1.4rem;
+    color: var(--color-text-muted, #A7B0BE);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: all var(--transition-fast, 0.15s ease);
+    border-radius: var(--radius-sm, 6px) var(--radius-sm, 6px) 0 0;
+}
+
+.profile-tab:hover {
+    color: var(--color-text, #F5F7FA);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.profile-tab.active {
+    color: #FFFFFF;
+    border-bottom-color: var(--color-primary, #007BA7);
+    background: rgba(0, 123, 167, 0.12);
+}
+
+/* =====================================================
+   3. PROGRESS STATS CARDS
+   ===================================================== */
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 1.6rem;
+}
+
+.progress-stat {
+    padding: 1.3rem;
+    background: var(--color-surface, #111318);
+    border: 1px solid var(--color-border, #292D36);
+    border-radius: var(--radius-md, 10px);
+    transition: transform var(--transition-fast, 0.15s ease),
+                border-color var(--transition-fast, 0.15s ease);
+}
+
+.progress-stat:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-bright, #3D4452);
+}
+
+.progress-label {
+    display: block;
+    color: var(--color-text-dim, #657084);
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.progress-number {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1.85rem;
+    font-weight: 800;
+    font-family: var(--font-mono, monospace);
+    color: var(--color-text, #F5F7FA);
+}
+
+.progress-stat:nth-child(1) .progress-number { color: var(--color-primary, #007BA7); }
+.progress-stat:nth-child(2) .progress-number { color: var(--color-accent, #FF2D95); }
+.progress-stat:nth-child(3) .progress-number { color: var(--color-success, #35D07F); }
+
+/* =====================================================
+   4. CONTRIBUTION CALENDAR (12 Months)
+   ===================================================== */
+.progress-card {
+    background: var(--color-surface, #111318);
+    border: 1px solid var(--color-border, #292D36);
+    border-radius: var(--radius-md, 10px);
+    padding: 1.6rem;
+    margin-bottom: 1.6rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.progress-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--color-border, #292D36);
+}
+
+.progress-card-header h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text, #F5F7FA);
+}
+
+.contribution-total {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    color: var(--color-primary, #007BA7);
+    background: rgba(0, 123, 167, 0.12);
+    border: 1px solid rgba(0, 123, 167, 0.35);
+    padding: 3px 9px;
+    border-radius: var(--radius-full, 9999px);
+}
+
+.calendar-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0.6rem 0 1rem;
+    display: flex;
+    gap: 8px;
+    scrollbar-width: thin;
+}
+
+.calendar-header {
+    display: none;
+}
+
+.calendar-month {
+    display: inline-flex;
+    vertical-align: top;
+    flex-direction: column;
+    min-width: 82px;
+    background: var(--color-surface-elevated, #181B22);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-sm, 6px);
+    padding: 6px;
+}
+
+.calendar-month-title {
+    height: 18px;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 0.62rem;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    color: var(--color-text-dim, #657084);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 9px;
+    gap: 3px;
+}
+
+.calendar-cell {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: #14171E;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+}
+
+.calendar-cell:hover {
+    transform: scale(1.3);
+    z-index: 2;
+    border-color: #FFFFFF;
+}
+
+.calendar-cell.empty {
+    visibility: hidden;
+}
+
+.calendar-cell.level-0 {
+    background: #14171E;
+}
+
+.calendar-cell.level-1 {
+    background: rgba(0, 123, 167, 0.38);
+    border-color: rgba(0, 123, 167, 0.5);
+}
+
+.calendar-cell.level-2 {
+    background: rgba(0, 123, 167, 0.7);
+    border-color: rgba(0, 123, 167, 0.85);
+}
+
+.calendar-cell.level-3 {
+    background: var(--color-primary, #007BA7);
+    box-shadow: 0 0 6px rgba(0, 123, 167, 0.6);
+}
+
+.calendar-cell.level-4 {
+    background: var(--color-accent, #FF2D95);
+    box-shadow: 0 0 8px rgba(255, 45, 149, 0.7);
+    border-color: #FF52AA;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    font-family: var(--font-mono, monospace);
+    color: var(--color-text-dim, #657084);
+}
+
+.calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.legend-cells {
+    display: flex;
+    gap: 3px;
+}
+
+.legend-cell {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+}
+
+/* =====================================================
+   5. RECENT ACTIVITY
+   ===================================================== */
+.recent-activity {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--color-border, #292D36);
+}
+
+.activity-row:last-child {
+    border-bottom: none;
+}
+
+.activity-row strong {
+    font-size: 0.84rem;
+    color: var(--color-text, #F5F7FA);
+}
+
+.activity-row span {
+    font-size: 0.72rem;
+    color: var(--color-text-dim, #657084);
+    font-family: var(--font-mono, monospace);
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+    .profile-tabs {
+        overflow-x: auto;
+    }
+}
