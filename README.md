@@ -1,177 +1,106 @@
-# CodeSphere 🚀
+# CodeSphere
 
-**CodeSphere** is a unified coding performance platform that helps developers track and manage their coding journey across multiple competitive programming platforms from a single dashboard.
+CodeSphere is a unified competitive-programming dashboard for LeetCode, GeeksforGeeks and Codeforces.
 
-## 📌 Overview
+## Current architecture
 
-Developers often use multiple platforms such as **LeetCode, Codeforces, and GeeksforGeeks** to practice coding. CodeSphere brings these platforms together into one centralized interface, making it easier to connect coding profiles, view progress, and monitor problem-solving activity.
+- **Frontend:** React 18, Vite, React Router, Axios
+- **Backend:** Node.js, Express, Axios
+- **Authentication:** bcrypt password hashing, Express sessions, optional JWT API flow
+- **Platform services:** existing LeetCode, GFG and Codeforces integrations are preserved in `Backend/services/` and exposed through the existing `/api/platforms` routes.
 
-## ✨ Features
-
-- 📊 Unified coding dashboard
-- 🔗 Connect multiple coding platforms
-- 🧩 LeetCode integration
-- ⚔️ Codeforces integration
-- 💻 GeeksforGeeks integration
-- 👤 Coding profile management
-- 📈 Track coding progress and solved problems
-- 🔍 Practice coding problems
-- 💾 Local profile/session management
-- ⚡ Backend API using Node.js and Express
-
-## 🛠️ Tech Stack
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-
-### Backend
-- Node.js
-- Express.js
-- Axios
-- CORS
-- dotenv
-
-### Development Tools
-- Git & GitHub
-- Nodemon
-- Visual Studio Code
-
-## 📂 Project Structure
+## Project structure
 
 ```text
 CodeSphere/
-│
 ├── Backend/
 │   ├── routes/
-│   │   └── platformRoutes.js
 │   ├── services/
-│   │   └── codeforcesService.js
+│   ├── data/                 # local demo user data; ignored by Git
 │   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── index.html
 │   ├── package.json
-│   └── package-lock.json
-│
-├── css/
-│   ├── dashboard.css
-│   ├── codeforces.css
-│   ├── gfg.css
-│   ├── leetcode.css
-│   ├── login.css
-│   ├── navigation.css
-│   ├── problems.css
-│   ├── profile.css
-│   ├── style.css
-│   └── variables.css
-│
-├── js/
-│   ├── app.js
-│   ├── charts.js
-│   ├── codeforces.js
-│   ├── dashboard.js
-│   ├── data.js
-│   ├── gfg.js
-│   ├── leetcode.js
-│   ├── login.js
-│   ├── problems.js
-│   ├── profile.js
-│   └── sidebar.js
-│
-├── index.html
-├── login.html
-├── dashboard.html
-├── problems.html
-├── profile.html
-├── codeforces.html
-├── leetcode.html
-└── gfg.html
+│   └── vite.config.js
+└── README.md
 ```
 
-## ⚙️ Installation & Setup
+## Run locally (two terminals)
 
-### 1. Clone the repository
+### 1. Backend
 
-```bash
-git clone https://github.com/AbhinandanBhardwaj/CodeSphere-prj.git
-```
-
-### 2. Open the project
-
-```bash
-cd CodeSphere-prj
-```
-
-### 3. Install backend dependencies
-
-```bash
+```powershell
 cd Backend
 npm install
-```
-
-### 4. Start the backend server
-
-```bash
 npm run dev
 ```
 
-The backend will run at:
+Backend: `http://localhost:5000`
 
-```text
-http://localhost:5000
+### 2. React frontend
+
+Open a second terminal from the project root:
+
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
-### 5. Run the frontend
+Vite: `http://localhost:5173`
 
-Open `http://localhost:5000/login.html` in your browser. The Express server serves the frontend and API on the same origin so the HttpOnly session cookie works correctly. Avoid opening the HTML using `file://` or a separate Live Server port for authentication.
+The Vite development server proxies `/api` requests to `http://localhost:5000`. Axios sends the Express session cookie using `withCredentials: true`.
 
-## 🔌 Platform Integration
+## Production build
 
-CodeSphere is designed to connect users with their coding-platform profiles and retrieve publicly available coding information.
+From the project root:
 
-Currently supported platforms include:
+```powershell
+cd frontend
+npm run build
+cd ..\Backend
+npm start
+```
 
-- **LeetCode**
-- **Codeforces**
-- **GeeksforGeeks**
+The build is written to `frontend/dist`. The Express server detects that directory and serves the React single-page application, including client-side routes. If the React build does not exist, the original HTML frontend remains available as a local fallback.
 
-The Codeforces integration uses the public Codeforces API to retrieve profile-related information without requiring the user's Codeforces password.
+## API endpoints preserved
 
-## 👥 Team
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/signup` | Register an account |
+| POST | `/api/auth/login` | Create a browser session |
+| GET | `/api/auth/me` | Return the current session user |
+| POST | `/api/auth/logout` | Destroy the browser session |
+| POST | `/api/auth/token` | Issue optional short-lived JWT |
+| GET | `/api/auth/jwt/me` | Verify optional Bearer token |
+| GET | `/api/platforms/leetcode/:username` | Fetch LeetCode public stats |
+| GET | `/api/platforms/gfg/:username` | Fetch GeeksforGeeks public stats |
+| GET | `/api/platforms/codeforces/:handle` | Fetch Codeforces public stats |
+| GET | `/api/status` | Backend health check |
 
-CodeSphere is developed as a collaborative **3-member team project**.
+## Environment variables
 
-### Platform Integration
+Create `Backend/.env` for local development:
 
-Responsible for:
+```env
+PORT=5000
+NODE_ENV=development
+SESSION_SECRET=replace-with-a-long-random-secret
+JWT_SECRET=use-a-different-long-random-secret
+```
 
-- Coding-platform integrations
-- Username/handle connections
-- Fetching public platform data
-- Platform-wise coding statistics
-- API/request error handling
-- Connected-platform status
+Never commit `.env`, local user data, or production credentials. The current uploaded backend still uses JSON-file account storage and Express's default in-memory session store; these are local-demo limitations and must be replaced before a production launch.
 
-## 🎯 Project Goal
+## Current migration scope
 
-The goal of CodeSphere is to provide developers with a **single, simple and centralized platform** for monitoring their coding journey across different competitive programming websites.
-
----
-
-**CodeSphere — Keep building. Keep solving. 🚀**
-
-
-## Authentication, authorization & MongoDB
-
-- Users are stored in **MongoDB** (`Backend/models/User.js`). Only a bcrypt password hash is saved, never the password.
-- Sessions are stored in MongoDB too (connect-mongo), so logins survive a server restart.
-- **Authentication:** `requireAuth` (`Backend/middleware/auth.js`) accepts the HttpOnly session cookie or a `Authorization: Bearer <token>` JWT (`POST /api/auth/token`, 15 min).
-- **Authorization:** all `/api/platforms/*` and `/api/users/*` routes need login. `requireRole("admin")` protects admin-only routes (e.g. `GET /api/users`).
-- **Multer:** `POST /api/users/me/avatar` (form field `avatar`, JPG/PNG/WEBP, max 2 MB) saves profile pictures to `Backend/uploads/avatars/`.
-- `PUT /api/users/me/platforms` saves the user's LeetCode / Codeforces / GFG handles.
-- To make someone admin, change `role` to `"admin"` on their document in MongoDB.
-
-Setup: copy `Backend/.env.example` to `Backend/.env`, set `MONGODB_URI`, `SESSION_SECRET`, `JWT_SECRET`, then `npm install` and `npm run dev`.
-
-## Problem links
-
-The Problems catalog provides one-click LeetCode links and GeeksforGeeks search links for each curated question. GFG links use search results when a stable direct problem URL is not confidently known.
+The React redesign currently includes login, signup, protected routing, dashboard, platform connection/verification, problem catalog and profile views. Platform handles are kept in browser localStorage in this migration phase to remain compatible with the existing backend. Persistent per-account platform profiles, MongoDB, persistent session storage, automated tests and production hardening are subsequent tasks.

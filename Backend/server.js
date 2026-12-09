@@ -1,88 +1,81 @@
-const express = require("express");
-const cors = require("cors");
-const dotenv = require("dotenv");
-const path = require("path");
-const session = require("express-session");
-const MongoStore = require("connect-mongo");
-
+// Load environment variables before importing routes that read secrets at module load.
+const dotenv = require('dotenv');
 dotenv.config();
 
-const connectDB = require("./config/db");
-const authRoutes = require("./routes/authRoutes");
-const userRoutes = require("./routes/userRoutes");
-const platformRoutes = require("./routes/platformRoutes");
-const { requireAuth } = require("./middleware/auth");
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
+const session = require('express-session');
+const authRoutes = require('./routes/authRoutes');
+const platformRoutes = require('./routes/platformRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const reactBuildPath = path.join(__dirname, '..', 'frontend', 'dist');
+const legacyFrontendPath = path.join(__dirname, '..');
+const hasReactBuild = fs.existsSync(path.join(reactBuildPath, 'index.html'));
 
-app.use(cors({ origin: true, credentials: true }));
-app.use(express.json({ limit: "20kb" }));
+// In development, Vite proxies /api requests to this server.
+// In a same-origin production deployment, CORS is not needed.
+if (process.env.NODE_ENV !== 'production') {
+  app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+}
 
-// Sessions are stored in MongoDB, so users stay logged in after a server restart.
+app.use(express.json({ limit: '20kb' }));
 app.use(session({
-    name: "codesphere.sid",
-    secret: process.env.SESSION_SECRET || "development-only-change-this-session-secret",
-    resave: false,
-    saveUninitialized: false,
-    store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }),
-    cookie: {
-        httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-        maxAge: 1000 * 60 * 60 * 8
-    }
+  name: 'codesphere.sid',
+  secret: process.env.SESSION_SECRET || 'development-only-change-this-session-secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 1000 * 60 * 60 * 8
+  }
 }));
 
-// Never serve backend source code or .env through the static file server.
-app.use((req, res, next) => {
-    if (/^\/backend(\/|$)/i.test(req.path)) {
-        return res.status(404).end();
-    }
-    next();
+app.get('/api/status', (req, res) => {
+  res.json({
+    success: true,
+    message: 'CodeSphere backend is running!',
+    frontend: hasReactBuild ? 'React' : 'Legacy HTML (React build not found)',
+    platformApi: '/api/platforms',
+    gfgApi: '/api/platforms/gfg/:username',
+    codeforcesApi: '/api/platforms/codeforces/:handle',
+    leetcodeApi: '/api/platforms/leetcode/:username'
+  });
 });
 
-// Public: uploaded profile pictures
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use('/api/auth', authRoutes);
+app.use('/api/platforms', platformRoutes);
 
-// Auth routes (signup / login / logout / me / token)
-app.use("/api/auth", authRoutes);
-
-// Root endpoint: JSON for API clients, otherwise the frontend
-app.get("/", (req, res, next) => {
-    if (req.headers.accept && req.headers.accept.includes("application/json")) {
-        return res.json({ message: "CodeSphere backend is running!" });
-    }
-    next();
+// Keep a JSON response for API clients hitting the root URL.
+app.get('/', (req, res, next) => {
+  if (req.accepts('html')) return next();
+  return res.json({ success: true, message: 'CodeSphere API is running.', status: '/api/status' });
 });
 
-// Frontend static files (HTML, CSS, JS)
-app.use(express.static(path.join(__dirname, "..")));
+// Serve the React production build when it exists. Otherwise keep the original
+// HTML frontend available, so the old application remains a local fallback.
+app.use(express.static(hasReactBuild ? reactBuildPath : legacyFrontendPath));
 
-// Protected routes: login required
-app.use("/api/users", userRoutes);                    // already protected inside the file
-app.use("/api/platforms", requireAuth, platformRoutes);
-
-app.get("/api/status", (req, res) => {
-    res.json({ message: "CodeSphere backend is running!" });
+app.use('/api', (req, res) => {
+  res.status(404).json({ success: false, message: `API route not found: ${req.method} ${req.originalUrl}` });
 });
 
-// Unknown API routes
-app.use("/api", (req, res) => {
-    res.status(404).json({ success: false, message: `API route not found: ${req.method} ${req.originalUrl}` });
-});
+// React Router client-side routes must resolve to the React entry point.
+if (hasReactBuild) {
+  app.get('*', (req, res) => res.sendFile(path.join(reactBuildPath, 'index.html')));
+}
 
-// Fallback error handler
-app.use((err, req, res, next) => {
-    console.error("Unhandled error:", err.message);
-    res.status(500).json({ success: false, message: "Something went wrong." });
-});
-
-// Connect to MongoDB first, then start listening.
-connectDB().then(() => {
-    app.listen(PORT, () => {
-        console.log("========================================");
-        console.log(`CodeSphere running: http://localhost:${PORT}/login.html`);
-        console.log("========================================");
-    });
+app.listen(PORT, () => {
+  console.log('========================================');
+  console.log(`CodeSphere backend: http://localhost:${PORT}`);
+  console.log(`Frontend mode: ${hasReactBuild ? 'React production build' : 'Legacy frontend fallback'}`);
+  console.log(`Health check: http://localhost:${PORT}/api/status`);
+  console.log('Platform routes: LeetCode, GFG, Codeforces');
+  console.log('Authentication routes: /api/auth');
+  console.log('========================================');
 });

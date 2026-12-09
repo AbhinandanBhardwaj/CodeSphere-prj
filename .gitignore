@@ -1,7 +1,11 @@
-Backend/node_modules/
-
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+frontend/dist/
 Backend/data/
-Backend/.env
-Backend/data/users.json
-Backend/uploads/avatars/*
-!Backend/uploads/avatars/.gitkeep
+coverage/
