@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema(
             trim: true,
             lowercase: true
         },
-        // Only the bcrypt hash is stored, never the real password.
+        // Only the bcrypt haash iis stored, never the real password.
         passwordHash: { type: String, required: true, select: false },
         role: { type: String, enum: ["user", "admin"], default: "user" },
         avatarUrl: { type: String, default: "" },
