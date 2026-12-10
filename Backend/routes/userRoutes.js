@@ -7,7 +7,7 @@ const { uploadAvatar, avatarDir } = require("../middleware/upload");
 
 const router = express.Router();
 
-// Every route in this file needs a logged-in user.
+// Every route in this file needsss a logged-in user.
 router.use(requireAuth);
 
 function deleteOldAvatar(avatarUrl) {
