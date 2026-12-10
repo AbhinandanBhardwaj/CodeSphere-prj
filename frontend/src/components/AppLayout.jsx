@@ -1,11 +1,13 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Activity, ArrowUpRight, BarChart3, Code2, LayoutDashboard, LogOut, Puzzle, Settings2, UserRound, Zap } from 'lucide-react';
+import { Activity, ArrowUpRight, BarChart3, Code2, LayoutDashboard, LogOut, Puzzle, Settings2, UserRound, Zap, Target, Bookmark } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const links = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/platforms', label: 'Platforms', icon: Activity },
   { to: '/problems', label: 'Problem set', icon: Puzzle },
+  { to: '/progress', label: 'Progress & goals', icon: Target },
+  { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
   { to: '/profile', label: 'My profile', icon: UserRound },
 ];
 

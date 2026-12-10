@@ -104,3 +104,7 @@ Never commit `.env`, local user data, or production credentials. The current upl
 ## Current migration scope
 
 The React redesign currently includes login, signup, protected routing, dashboard, platform connection/verification, problem catalog and profile views. Platform handles are kept in browser localStorage in this migration phase to remain compatible with the existing backend. Persistent per-account platform profiles, MongoDB, persistent session storage, automated tests and production hardening are subsequent tasks.
+
+## Local progress features
+
+The React demo includes a Progress & Goals page and a Bookmarks page. Platform comparison reads public statistics from the existing Express API using the handles saved by the Platforms page. Monthly goal progress, manually logged coding days, and bookmarked problems are stored in browser `localStorage`; they are browser-local demo data and are not synced across devices or accounts. Coding streaks begin when a user logs a day and do not import historical platform activity.

@@ -7,6 +7,8 @@ import Dashboard from './pages/Dashboard';
 import Platforms from './pages/Platforms';
 import Problems from './pages/Problems';
 import Profile from './pages/Profile';
+import Progress from './pages/Progress';
+import Bookmarks from './pages/Bookmarks';
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -24,6 +26,8 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard/>}/>
         <Route path="/platforms" element={<Platforms/>}/>
         <Route path="/problems" element={<Problems/>}/>
+        <Route path="/progress" element={<Progress/>}/>
+        <Route path="/bookmarks" element={<Bookmarks/>}/>
         <Route path="/profile" element={<Profile/>}/>
       </Route>
     </Route>

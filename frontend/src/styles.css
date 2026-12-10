@@ -6,3 +6,44 @@
 /* Problem set interactions */
 .problem-progress-card{padding:16px 18px;border:1px solid #9384f027;background:linear-gradient(110deg,#9384f00d,#70d6c108);border-radius:12px;margin:-8px 0 18px}.problem-progress-copy{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.problem-progress-copy strong{font:600 12px 'Space Grotesk',sans-serif;color:#dce3f2}.problem-progress-copy span{font-size:10px;color:#8b98ad}.problem-progress-track{height:7px;border-radius:20px;background:#ffffff12;overflow:hidden}.problem-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8e7cf0,#70d6c1);transition:width .25s ease}.problem-toolbar{flex-wrap:wrap}.problem-toolbar select{min-height:40px}.filter-reset{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#ffffff06;color:#aeb9ce;font-size:10px;font-weight:600}.filter-reset:hover{border-color:#9384f077;color:#d9d2ff}.solve-toggle{width:28px;height:28px;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:8px;background:#ffffff05;color:#8492a8}.solve-toggle:hover{border-color:#70d6c177;color:#70d6c1}.solve-toggle.is-solved{color:#70d6b1;background:#70d6b114;border-color:#70d6b13d}.problem-row-solved td:nth-child(2) strong{color:#9eacbc}.solved-label{display:block;color:#70d6b1;font-size:9px;margin-top:4px}.problem-demo-note{display:flex;align-items:center;gap:8px;color:#7f8da3;font-size:10px;margin-top:13px}.problem-demo-note svg{color:#70d6b1;flex-shrink:0}
 @media(max-width:760px){.problem-progress-copy{align-items:flex-start;flex-direction:column;gap:5px}.problem-toolbar select{flex:1}.filter-reset{min-height:40px}.problem-table th:first-child,.problem-table td:first-child{padding-left:9px;padding-right:8px}.problem-table th:nth-child(2),.problem-table td:nth-child(2){display:table-cell}.problem-table th:nth-child(3),.problem-table td:nth-child(3){display:none}}
+
+/* CodeSphere progress, goals and bookmarks */
+.feature-page { padding-bottom: 24px; }
+.feature-section { margin-top: 30px; }
+.comparison-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.comparison-card,.feature-panel,.bookmark-card { background:linear-gradient(145deg,#141d2d,#101725); border:1px solid var(--line); border-radius:18px; padding:20px; }
+.comparison-card-head { display:flex; align-items:center; gap:12px; }
+.comparison-card-head strong,.comparison-card-head small { display:block; }
+.comparison-card-head small,.muted-copy { color:#8995aa; font-size:12px; margin-top:4px; }
+.comparison-value { font-size:32px; font-weight:750; letter-spacing:-1px; margin-top:22px; }
+.comparison-caption { color:#8995aa; font-size:12px; }
+.comparison-track,.goal-progress-track { height:8px; background:var(--surface, #f0eff6); border-radius:20px; overflow:hidden; margin-top:14px; }
+.comparison-track span,.goal-progress-track span { display:block; height:100%; background:linear-gradient(90deg,#7766e8,#a18af5); border-radius:20px; }
+.comparison-total { margin-top:14px; border:1px solid var(--line); border-radius:14px; padding:16px 19px; display:flex; justify-content:space-between; align-items:center; gap:20px; background:#111a29; }
+.comparison-total div span,.comparison-total div strong { display:block; }
+.comparison-total div span,.comparison-total small { color:#8995aa; font-size:12px; }
+.comparison-total div strong { font-size:22px; margin-top:3px; }
+.feature-two-column { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:24px; }
+.feature-panel-title { display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+.feature-panel-title h2 { margin:0; font-size:17px; }
+.feature-panel-title p { margin:4px 0 0; color:#8995aa; font-size:12px; }
+.feature-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; }
+.feature-icon.violet { color:#7866df; background:#eeeaff; }.feature-icon.coral { color:#e57961; background:#fff0eb; }
+.goal-form label,.bookmark-form label { display:flex; flex-direction:column; gap:7px; color:#8995aa; font-size:12px; }
+.goal-input-row { display:flex; gap:9px; margin-top:8px; }
+.goal-input-row input,.bookmark-form input,.bookmark-form select,.bookmark-form textarea,.bookmark-toolbar select { min-width:0; border:1px solid #293449; border-radius:10px; padding:11px 12px; background:#0b1220; color:#edf1fb; font:inherit; }
+.goal-input-row input { flex:1; }
+.primary-button,.secondary-button { border:0; border-radius:10px; padding:10px 14px; display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; font-weight:650; font-size:12px; }
+.primary-button { background:#7564df; color:#fff; }.secondary-button { background:#202b3d; color:#c4cde0; border:1px solid var(--border,#e6e4ed); }
+.primary-button:disabled,.secondary-button:disabled { opacity:.55; cursor:not-allowed; }
+.goal-progress-meta { display:flex; justify-content:space-between; margin-top:22px; font-size:13px; }.goal-progress-meta span { color:#8995aa; }
+.goal-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:15px; }
+.streak-summary { display:flex; gap:35px; margin:4px 0 18px; }.streak-summary strong,.streak-summary span { display:block; }.streak-summary strong { font-size:30px; }.streak-summary span { color:#8995aa; font-size:12px; }
+.mark-day-button { width:100%; }
+.activity-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; margin-top:20px; }
+.activity-cell { aspect-ratio:1; border-radius:7px; background:#202b3d; display:grid; place-items:center; color:#8995aa; font-size:10px; border:0; }
+.activity-cell.active { background:#7564df; color:white; }.calendar-legend { display:flex; gap:16px; margin-top:12px; color:#8995aa; font-size:10px; }.calendar-legend span { display:flex; align-items:center; gap:5px; }.calendar-legend .activity-cell { width:12px; height:12px; }
+.bookmark-form { margin-bottom:22px; }.bookmark-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:16px; }.bookmark-wide { grid-column:1/-1; }
+.bookmark-form textarea { resize:vertical; }.bookmark-toolbar { display:flex; align-items:center; gap:12px; margin:20px 0 15px; }.bookmark-search { flex:1; display:flex; align-items:center; gap:9px; padding:0 12px; border:1px solid #293449; border-radius:10px; color:#8995aa; }.bookmark-search input { width:100%; border:0; outline:0; padding:11px 0; background:transparent; color:var(--text,#25243a); }.bookmark-list { display:grid; gap:12px; }.bookmark-card { display:flex; justify-content:space-between; gap:16px; }.bookmark-card h3 { margin:10px 0 5px; font-size:16px; }.bookmark-card p { margin:0 0 9px; color:#8995aa; font-size:12px; white-space:pre-wrap; }.bookmark-card a { display:inline-flex; align-items:center; gap:5px; color:#7564df; font-size:12px; text-decoration:none; }.bookmark-card-top { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }.difficulty-pill,.bookmark-platform,.bookmark-topic { padding:4px 8px; border-radius:20px; font-size:10px; background:#202b3d; color:var(--muted,#77768a); }.difficulty-pill.easy { color:#21875d; background:#e7f7ef; }.difficulty-pill.medium { color:#a66b14; background:#fff4dc; }.difficulty-pill.hard { color:#c34c54; background:#ffebed; }.danger-button { color:#c45a60; align-self:flex-start; }.empty-bookmarks { text-align:center; padding:55px 20px; border:1px dashed var(--border,#dedde7); border-radius:18px; }.empty-bookmarks h2 { font-size:18px; }.empty-bookmarks p { color:#8995aa; font-size:13px; margin-bottom:18px; }.empty-bookmark-icon { margin:auto; width:48px; height:48px; display:grid; place-items:center; border-radius:15px; color:#7564df; background:#eeeaff; }
+@media(max-width:900px) { .comparison-grid { grid-template-columns:1fr; }.feature-two-column { grid-template-columns:1fr; }.comparison-total { align-items:flex-start; flex-direction:column; gap:5px; } }
+@media(max-width:560px) { .bookmark-form-grid { grid-template-columns:1fr; }.bookmark-wide { grid-column:auto; }.bookmark-toolbar { flex-wrap:wrap; }.bookmark-search { flex-basis:100%; }.goal-input-row { flex-wrap:wrap; }.goal-input-row input { flex-basis:100%; } }
