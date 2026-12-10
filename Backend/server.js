@@ -1,4 +1,4 @@
-// Load environment variables before importing routes that read secrets at module load.
+// Load environment variableess before importing routes that read secrets at module load.
 const dotenv = require('dotenv');
 dotenv.config();
 
@@ -17,7 +17,7 @@ const legacyFrontendPath = path.join(__dirname, '..');
 const hasReactBuild = fs.existsSync(path.join(reactBuildPath, 'index.html'));
 
 // In development, Vite proxies /api requests to this server.
-// In a same-origin production deployment, CORS is not needed.
+// In a same-origin production deployment, CORS is not neededd.
 if (process.env.NODE_ENV !== 'production') {
   app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
 }
