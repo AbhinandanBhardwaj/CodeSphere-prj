@@ -13,7 +13,6 @@ const platformRoutes = require('./routes/platformRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 const reactBuildPath = path.join(__dirname, '..', 'frontend', 'dist');
-const legacyFrontendPath = path.join(__dirname, '..');
 const hasReactBuild = fs.existsSync(path.join(reactBuildPath, 'index.html'));
 
 // In development, Vite proxies /api requests to this server.
@@ -40,7 +39,7 @@ app.get('/api/status', (req, res) => {
   res.json({
     success: true,
     message: 'CodeSphere backend is running!',
-    frontend: hasReactBuild ? 'React' : 'Legacy HTML (React build not found)',
+    frontend: hasReactBuild ? 'React' : 'React build not found',
     platformApi: '/api/platforms',
     gfgApi: '/api/platforms/gfg/:username',
     codeforcesApi: '/api/platforms/codeforces/:handle',
@@ -51,15 +50,16 @@ app.get('/api/status', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/platforms', platformRoutes);
 
-// Keep a JSON response for API clients hitting the root URL.
+// Keep a JSON response for API clients hitting the root URL (or when no React build exists).
 app.get('/', (req, res, next) => {
-  if (req.accepts('html')) return next();
+  if (hasReactBuild && req.accepts('html')) return next();
   return res.json({ success: true, message: 'CodeSphere API is running.', status: '/api/status' });
 });
 
-// Serve the React production build when it exists. Otherwise keep the original
-// HTML frontend available, so the old application remains a local fallback.
-app.use(express.static(hasReactBuild ? reactBuildPath : legacyFrontendPath));
+// Serve the React production build when it exists.
+if (hasReactBuild) {
+  app.use(express.static(reactBuildPath));
+}
 
 app.use('/api', (req, res) => {
   res.status(404).json({ success: false, message: `API route not found: ${req.method} ${req.originalUrl}` });
@@ -73,7 +73,7 @@ if (hasReactBuild) {
 app.listen(PORT, () => {
   console.log('========================================');
   console.log(`CodeSphere backend: http://localhost:${PORT}`);
-  console.log(`Frontend mode: ${hasReactBuild ? 'React production build' : 'Legacy frontend fallback'}`);
+  console.log(`Frontend mode: ${hasReactBuild ? 'React production build' : 'API-only (React build not found)'}`);
   console.log(`Health check: http://localhost:${PORT}/api/status`);
   console.log('Platform routes: LeetCode, GFG, Codeforces');
   console.log('Authentication routes: /api/auth');
