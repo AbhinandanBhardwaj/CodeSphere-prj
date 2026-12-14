@@ -4,6 +4,73 @@ const LEETCODE_GRAPHQL_URL = "https://leetcode.com/graphql";
 const REQUEST_TIMEOUT_MS = 15000;
 
 /**
+ * Best-effort fetch of public LeetCode topic tag counts. Returns [] if the
+ * upstream schema omits tagProblemCounts or times out so primary stats still load.
+ */
+async function getLeetCodeTopicCounts(cleanUsername) {
+    const topicQuery = `
+        query skillStats($username: String!) {
+            matchedUser(username: $username) {
+                tagProblemCounts {
+                    advanced {
+                        tagName
+                        problemsSolved
+                    }
+                    intermediate {
+                        tagName
+                        problemsSolved
+                    }
+                    fundamental {
+                        tagName
+                        problemsSolved
+                    }
+                }
+            }
+        }
+    `;
+
+    try {
+        const response = await axios.post(
+            LEETCODE_GRAPHQL_URL,
+            {
+                query: topicQuery,
+                variables: { username: cleanUsername }
+            },
+            {
+                timeout: REQUEST_TIMEOUT_MS,
+                headers: {
+                    Accept: "application/json",
+                    "Content-Type": "application/json",
+                    "User-Agent": "CodeSphere/1.0 (public profile stats)"
+                }
+            }
+        );
+
+        const tagGroups = response.data?.data?.matchedUser?.tagProblemCounts;
+        if (!tagGroups) return [];
+
+        const tagCounts = new Map();
+        for (const group of ["fundamental", "intermediate", "advanced"]) {
+            const entries = Array.isArray(tagGroups[group]) ? tagGroups[group] : [];
+            for (const entry of entries) {
+                const tag = String(entry?.tagName || "").trim();
+                const count = Number(entry?.problemsSolved ?? 0);
+                if (tag && Number.isFinite(count) && count > 0) {
+                    tagCounts.set(tag, Math.max(tagCounts.get(tag) || 0, count));
+                }
+            }
+        }
+
+        return Array.from(tagCounts.entries())
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 20)
+            .map(([tag, count]) => ({ tag, count }));
+    } catch {
+        return [];
+    }
+}
+
+/**
  * Fetches the public accepted-problem counts exposed by LeetCode's
  * unofficial GraphQL endpoint. No password, cookie, or session is used.
  */
@@ -78,6 +145,7 @@ async function getLeetCodeStats(username) {
         const easy = countFor("Easy");
         const medium = countFor("Medium");
         const hard = countFor("Hard");
+        const topTags = await getLeetCodeTopicCounts(cleanUsername);
 
         return {
             success: true,
@@ -87,6 +155,7 @@ async function getLeetCodeStats(username) {
             easy,
             medium,
             hard,
+            topTags,
             profileUrl: `https://leetcode.com/u/${encodeURIComponent(matchedUser.username || cleanUsername)}/`
         };
     } catch (error) {

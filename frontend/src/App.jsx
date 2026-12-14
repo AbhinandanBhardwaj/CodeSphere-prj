@@ -3,6 +3,7 @@ import AppLayout from './components/AppLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
 import { LoginPage, SignupPage } from './pages/AuthPages';
+import Analytics from './pages/Analytics';
 import Bookmarks from './pages/Bookmarks';
 import Dashboard from './pages/Dashboard';
 import Platforms from './pages/Platforms';
@@ -44,6 +45,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/analytics" element={<Analytics />} />
           <Route path="/platforms" element={<Platforms />} />
           <Route path="/problems" element={<Problems />} />
           <Route path="/progress" element={<Progress />} />

@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
   ArrowUpRight,
+  BarChart3,
   Bookmark,
   Code2,
   LayoutDashboard,
@@ -16,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 
 const NAV_LINKS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/platforms', label: 'Platforms', icon: Activity },
   { to: '/problems', label: 'Problem set', icon: Puzzle },
   { to: '/progress', label: 'Progress & goals', icon: Target },

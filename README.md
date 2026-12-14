@@ -38,7 +38,10 @@ CodeSphere-prj/
 │   │   │   └── ProtectedRoute.jsx # Redirects unauthenticated users to /login
 │   │   ├── context/
 │   │   │   └── AuthContext.jsx    # Global user session state & login/signup/logout actions
+│   │   ├── data/
+│   │   │   └── problems.js        # Shared curated DSA problem list & localStorage keys
 │   │   ├── pages/
+│   │   │   ├── Analytics.jsx      # Combined solved stats, difficulty & topic categories
 │   │   │   ├── AuthPages.jsx      # LoginPage, SignupPage, and shared AuthShell layout
 │   │   │   ├── Bookmarks.jsx      # Saved revision problems & notes (localStorage)
 │   │   │   ├── Dashboard.jsx      # Overview metrics & parallel platform stats sync
@@ -49,6 +52,7 @@ CodeSphere-prj/
 │   │   ├── services/
 │   │   │   └── api.js             # Configured Axios instance & error helper
 │   │   ├── utils/
+│   │   │   ├── analytics.js       # Combined difficulty, category merging & study insights
 │   │   │   └── platforms.js       # Shared platform config, handle loader, JSON helpers
 │   │   ├── App.jsx                # Route definitions (public vs. protected)
 │   │   ├── main.jsx               # React entry point (BrowserRouter + AuthProvider)
@@ -72,11 +76,11 @@ Use this section to quickly understand and explain what each file does and which
 |---|---|---|
 | `Backend/server.js` | Main Express server entry point. Configures CORS, JSON parsing, session cookies, API routes, and optional production React serving. | `dotenv.config();` loads secrets first; `app.use(session({ name: 'codesphere.sid', ... }))` enables cookie sessions; `app.use('/api/auth', authRoutes)` & `app.use('/api/platforms', platformRoutes)` mount APIs; `if (hasReactBuild) app.use(express.static(reactBuildPath))` serves `frontend/dist`. |
 | `Backend/routes/authRoutes.js` | Handles user registration, login, session verification, logout, and optional JWT tokens. | `/signup` validates input and hashes passwords with `await bcrypt.hash(password, 12)`; `/login` verifies via `bcrypt.compare(...)` and calls `req.session.regenerate(...)` to store `req.session.user`; `/me` is protected by `requireSession`; `/logout` calls `req.session.destroy(...)` and `res.clearCookie('codesphere.sid')`. |
-| `Backend/routes/platformRoutes.js` | Exposes REST endpoints that validate handles and map service errors to HTTP status codes (`400`, `404`, `429`, `502`, `504`). | `router.get('/codeforces/:handle', ...)`, `router.get('/gfg/:username', ...)`, and `router.get('/leetcode/:username', ...)` call their respective service functions and return normalized JSON. |
+| `Backend/routes/platformRoutes.js` | Exposes REST endpoints that validate handles and map service errors to HTTP status codes (`400`, `404`, `429`, `502`, `504`). | `router.get('/codeforces/:handle', ...)`, `router.get('/gfg/:username', ...)`, and `router.get('/leetcode/:username', ...)` return totals plus `byDifficulty` / `topTags` metadata for analytics. |
 | `Backend/services/userStore.js` | File-based user repository storing accounts in `Backend/data/users.json`. | `writeUsers(users)` writes to a `.tmp` file (`mode: 0o600`) and atomically swaps it with `fs.renameSync(temporaryFile, databaseFile)` to prevent partial/corrupted writes. |
-| `Backend/services/leetcodeService.js` | Fetches public LeetCode solved counts by difficulty (`All`, `Easy`, `Medium`, `Hard`). | `axios.post(LEETCODE_GRAPHQL_URL, { query, variables: { username: cleanUsername } })` sends the `userProblemsSolved` GraphQL query to `https://leetcode.com/graphql`. |
-| `Backend/services/gfgService.js` | Fetches public GeeksforGeeks statistics and difficulty breakdowns. | `axios.get(\`${GFG_API_BASE}/${encodeURIComponent(cleanUsername)}/stats\`)` queries `https://gfg-stats.tashif.codes` and normalizes `totalSolved`, `easy`, `medium`, `hard`, `school`, and `basic`. |
-| `Backend/services/codeforcesService.js` | Fetches Codeforces profile rating/rank and unique accepted problem count. | `getCodeforcesUser` calls `user.info`; `getCodeforcesSolvedCount` calls `user.status` and uses a `Set` (`${contestId}-${index}`) over `submission.verdict === "OK"` so duplicate accepted submissions are counted once. |
+| `Backend/services/leetcodeService.js` | Fetches public LeetCode solved counts by difficulty (`All`, `Easy`, `Medium`, `Hard`) and best-effort topic tag counts. | `axios.post(LEETCODE_GRAPHQL_URL, ...)` sends `userProblemsSolved`, while `getLeetCodeTopicCounts` fetches `tagProblemCounts` (`fundamental`, `intermediate`, `advanced`) into `topTags`. |
+| `Backend/services/gfgService.js` | Fetches public GeeksforGeeks statistics, difficulty breakdowns, and normalized topic counts. | `axios.get(\`${GFG_API_BASE}/${encodeURIComponent(cleanUsername)}/stats\`)` queries `https://gfg-stats.tashif.codes` and `normalizeGfgTopicTags` builds `topTags` from `topicAnalysis`. |
+| `Backend/services/codeforcesService.js` | Fetches Codeforces profile rating/rank and unique accepted problem counts by difficulty and tag. | `getCodeforcesUser` calls `user.info`; `getCodeforcesSolvedSummary` calls `user.status`, deduplicates `verdict === "OK"` via a `Map`, buckets ratings (`<=1100` Easy, `<=1700` Medium, `>1700` Hard), and aggregates `topTags`. |
 | `Backend/package.json` | Defines backend dependencies (`express`, `express-session`, `bcryptjs`, `jsonwebtoken`, `axios`, `cors`, `dotenv`) and npm scripts. | `"start": "node server.js"` and `"dev": "nodemon server.js"`. |
 | `Backend/.env.example` | Template listing required/optional environment variables. | `PORT`, `NODE_ENV`, `SESSION_SECRET`, `JWT_SECRET`. |
 
@@ -88,8 +92,10 @@ Use this section to quickly understand and explain what each file does and which
 | `frontend/vite.config.js` | Configures Vite dev server and API proxy so frontend calls to `/api` reach Express without CORS issues. | `proxy: { '/api': { target: 'http://localhost:5000', changeOrigin: true } }`. |
 | `frontend/package.json` | Lists React, React Router, Axios, Lucide icons, and Vite build tooling. | `"dev": "vite"`, `"build": "vite build"`, `"preview": "vite preview"`. |
 | `frontend/src/main.jsx` | Application bootstrap file. | `ReactDOM.createRoot(document.getElementById('root')).render(...)` wraps `<App />` inside `<BrowserRouter>` and `<AuthProvider>`. |
-| `frontend/src/App.jsx` | Central route table separating public pages from authenticated workspace pages. | `<Route element={<ProtectedRoute />}>` wraps `<Route element={<AppLayout />}>`, ensuring `/dashboard`, `/platforms`, `/problems`, `/progress`, `/bookmarks`, and `/profile` all require login and share the sidebar shell. |
+| `frontend/src/App.jsx` | Central route table separating public pages from authenticated workspace pages. | `<Route element={<ProtectedRoute />}>` wraps `<Route element={<AppLayout />}>`, ensuring `/dashboard`, `/analytics`, `/platforms`, `/problems`, `/progress`, `/bookmarks`, and `/profile` all require login and share the sidebar shell. |
+| `frontend/src/data/problems.js` | Shared curated DSA problem catalog and `localStorage` key constants. | Exports `CURATED_PROBLEMS`, `SOLVED_PROBLEMS_KEY`, and `BOOKMARKS_STORAGE_KEY` for `Problems.jsx`, `Bookmarks.jsx`, and `analytics.js`. |
 | `frontend/src/services/api.js` | Shared HTTP client for all backend requests. | `axios.create({ baseURL: import.meta.env.VITE_API_URL || '', withCredentials: true })` ensures the `codesphere.sid` session cookie is sent automatically; `getApiError` extracts readable server error messages. |
+| `frontend/src/utils/analytics.js` | Pure analytics aggregation and recommendation helpers. | `normalizeTopicName` unifies tag names across platforms; `buildCombinedAnalytics` computes combined totals, difficulty breakdowns, and merged categories; `buildStudyInsights` generates actionable tips. |
 | `frontend/src/utils/platforms.js` | Single source of truth for platform metadata, localStorage handle loading, and solved-count parsing. | `PLATFORMS` defines keys/colors/API paths; `loadPlatformHandles()` reads all 3 handles from `localStorage`; `extractSolvedCount(platformKey, data)` normalizes differing backend fields (`totalSolved`, `totalProblemsSolved`, `problemsSolved`). |
 | `frontend/src/context/AuthContext.jsx` | Provides authentication state (`user`, `loading`) and actions (`login`, `signup`, `logout`, `refreshUser`) app-wide. | `useEffect(() => { api.get('/api/auth/me')... }, [])` restores the session on refresh; `useAuth()` exposes the context value to any component. |
 | `frontend/src/components/ProtectedRoute.jsx` | Route guard component for authenticated pages. | `return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location }} />;` redirects guests to `/login` while remembering where they came from. |
@@ -100,6 +106,7 @@ Use this section to quickly understand and explain what each file does and which
 
 | File | Purpose | Main Line(s) / Core Mechanism |
 |---|---|---|
+| `Analytics.jsx` | Combined analytics dashboard merging all 3 platforms, difficulty levels, topic categories, and local practice data. | `PlatformDonut` renders an SVG ring chart; `buildCombinedAnalytics` merges difficulty & normalized topic tags; `buildStudyInsights` surfaces next-step recommendations. |
 | `AuthPages.jsx` | Renders both `LoginPage` and `SignupPage` inside a shared `AuthShell` split layout. | `LoginPage` calls `await login(identifier, password)` and navigates to `location.state?.from?.pathname \|\| '/dashboard'`; `SignupPage` calls `await signup(...)` and redirects to `/login`. |
 | `Dashboard.jsx` | Main overview page showing total solved problems, linked platform count, and per-platform snapshot cards. | `refreshStats()` runs `await Promise.all(PLATFORMS.map(...))` to fetch all connected platforms concurrently and sums counts using `extractSolvedCount`. |
 | `Platforms.jsx` | Lets users enter, verify, and save their LeetCode, GFG, and Codeforces usernames. | `verifyAndConnect(platform)` calls `api.get(platform.apiPath + encodeURIComponent(value))` first and only writes `localStorage.setItem(platform.storageKey, value)` if the backend verifies the profile. |

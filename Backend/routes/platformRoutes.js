@@ -2,7 +2,7 @@ const express = require("express");
 const { getGFGStats } = require("../services/gfgService");
 const {
     getCodeforcesUser,
-    getCodeforcesSolvedCount
+    getCodeforcesSolvedSummary
 } = require("../services/codeforcesService");
 const { getLeetCodeStats } = require("../services/leetcodeService");
 
@@ -18,7 +18,7 @@ router.get("/codeforces/:handle", async (req, res) => {
 
         const userData = await getCodeforcesUser(handle);
         const user = userData.result[0];
-        const problemsSolved = await getCodeforcesSolvedCount(handle);
+        const summary = await getCodeforcesSolvedSummary(handle);
 
         res.json({
             success: true,
@@ -28,7 +28,9 @@ router.get("/codeforces/:handle", async (req, res) => {
             maxRating: user.maxRating ?? 0,
             rank: user.rank ?? "Unrated",
             maxRank: user.maxRank ?? "Unrated",
-            problemsSolved
+            problemsSolved: summary.problemsSolved,
+            byDifficulty: summary.byDifficulty,
+            topTags: summary.topTags
         });
     } catch (error) {
         console.error("Codeforces route error:", error.message);

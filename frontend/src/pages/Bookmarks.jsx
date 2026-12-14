@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Bookmark, ExternalLink, Plus, Search, Trash2 } from 'lucide-react';
+import { BOOKMARKS_STORAGE_KEY } from '../data/problems';
 import { readLocalJson } from '../utils/platforms';
-
-const STORAGE_KEY = 'cs-bookmarks-v1';
 
 const EMPTY_FORM = {
   title: '',
@@ -18,7 +17,7 @@ const EMPTY_FORM = {
  * difficulty tags, and personal notes in localStorage.
  */
 export default function Bookmarks() {
-  const [items, setItems] = useState(() => readLocalJson(STORAGE_KEY, []));
+  const [items, setItems] = useState(() => readLocalJson(BOOKMARKS_STORAGE_KEY, []));
   const [form, setForm] = useState(EMPTY_FORM);
   const [query, setQuery] = useState('');
   const [difficultyFilter, setDifficultyFilter] = useState('All');
@@ -26,7 +25,7 @@ export default function Bookmarks() {
 
   function saveItems(nextItems) {
     setItems(nextItems);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextItems));
+    localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(nextItems));
   }
 
   function handleAddBookmark(e) {

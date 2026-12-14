@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  Activity,
   ArrowRight,
   ArrowUpRight,
   Code2,
@@ -118,14 +117,14 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="section-title-row">
+        <div className="section-title-row">
         <div>
           <h2>Performance overview</h2>
           <p>Your numbers, all in one place.</p>
         </div>
-        <span className="subtle-tag">
-          <Activity size={13} /> Live profile data
-        </span>
+        <Link to="/analytics" className="text-link">
+          View combined analytics <ArrowUpRight size={15} />
+        </Link>
       </div>
 
       <div className="stats-grid">
